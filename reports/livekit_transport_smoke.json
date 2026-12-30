@@ -1,0 +1,10 @@
+{
+  "mode": "local_webrtc_synthetic",
+  "transcript": "Thursday at 10am.",
+  "proposal": "2026-12-24T10:00~standard",
+  "booking": null,
+  "input_frames": 757,
+  "output_frames": 422,
+  "received_nonzero_pcm_bytes": 724800,
+  "passed": true
+}

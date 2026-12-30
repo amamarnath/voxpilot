@@ -1,0 +1,13 @@
+{
+  "mode": "real_local_pcm_interruption_synthetic",
+  "passed": true,
+  "synthetic_input_to_cancel_ms": 5.47,
+  "transcript": "Yes, please.",
+  "requires_review": true,
+  "confirmation_ready": false,
+  "stale_ack_accepted": false,
+  "old_pcm_bytes_seen_during_input": 0,
+  "booking": null,
+  "pending": "fri10",
+  "limit": "Fast synthetic PCM injection; not acoustic microphone or speaker latency."
+}

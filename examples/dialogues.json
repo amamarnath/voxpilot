@@ -1,0 +1,141 @@
+[
+  {
+    "name": "Change language before confirming",
+    "turns": [
+      [
+        "Book a bike service for Friday at 10 AM.",
+        "ASK_BOOK",
+        null,
+        "fri10",
+        "en"
+      ],
+      [
+        "Wait, Saturday morning ku change pannunga.",
+        "ASK_BOOK",
+        null,
+        "sat10",
+        "mix"
+      ],
+      [
+        "சரி",
+        "BOOKED",
+        "sat10",
+        null,
+        "ta"
+      ]
+    ]
+  },
+  {
+    "name": "Reschedule, then keep the appointment",
+    "turns": [
+      [
+        "Friday 3 PM",
+        "ASK_BOOK",
+        null,
+        "fri15",
+        "en"
+      ],
+      [
+        "Yes",
+        "BOOKED",
+        "fri15",
+        null,
+        "en"
+      ],
+      [
+        "சனிக்கிழமை காலை 10 மணிக்கு மாற்றுங்கள்",
+        "ASK_MOVE",
+        "fri15",
+        "sat10",
+        "ta"
+      ],
+      [
+        "Aama",
+        "MOVED",
+        "sat10",
+        null,
+        "mix"
+      ],
+      [
+        "Cancel my appointment",
+        "ASK_CANCEL",
+        "sat10",
+        "cancel",
+        "en"
+      ],
+      [
+        "No",
+        "NO_CHANGE",
+        "sat10",
+        null,
+        "en"
+      ]
+    ]
+  },
+  {
+    "name": "Clarify an ambiguous reply",
+    "turns": [
+      [
+        "Friday morning",
+        "ASK_BOOK",
+        null,
+        "fri10",
+        "en"
+      ],
+      [
+        "Yes, maybe tomorrow",
+        "CLARIFY",
+        null,
+        null,
+        "en"
+      ],
+      [
+        "Yes",
+        "NEED_OFFER",
+        null,
+        null,
+        "en"
+      ],
+      [
+        "staff",
+        "HANDOFF",
+        null,
+        null,
+        "en"
+      ]
+    ]
+  },
+  {
+    "name": "Tamil cancellation",
+    "turns": [
+      [
+        "சனிக்கிழமை பிற்பகல் 3 மணிக்கு",
+        "ASK_BOOK",
+        null,
+        "sat15",
+        "ta"
+      ],
+      [
+        "ஆம்",
+        "BOOKED",
+        "sat15",
+        null,
+        "ta"
+      ],
+      [
+        "ரத்து செய்",
+        "ASK_CANCEL",
+        "sat15",
+        "cancel",
+        "ta"
+      ],
+      [
+        "சரி",
+        "CANCELLED",
+        null,
+        null,
+        "ta"
+      ]
+    ]
+  }
+]

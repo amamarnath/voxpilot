@@ -1,0 +1,27 @@
+{
+  "mode": "actual_chrome_isolated_loopback_offline",
+  "viewports": [
+    1366,
+    390
+  ],
+  "demo_login": true,
+  "language_choice": true,
+  "call_connect": true,
+  "calendar": true,
+  "separate_proposal": true,
+  "confirm": true,
+  "readable_appointment": true,
+  "disconnect": true,
+  "no_mobile_horizontal_overflow": true,
+  "page_errors": 0,
+  "microphone_used": false,
+  "external_provider_used": false,
+  "python": {
+    "passed": 110,
+    "skipped": 6,
+    "subtests": 5,
+    "seconds": 22.55
+  },
+  "node_tests_passed": 13,
+  "frontend_build": true
+}

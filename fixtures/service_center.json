@@ -1,0 +1,32 @@
+{
+  "name": "VoxPilot Bicycle Service Centre (fictional)",
+  "timezone": "Asia/Kolkata",
+  "bays": 2,
+  "horizon_days": 30,
+  "step_minutes": 30,
+  "workdays": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "opens": "09:00",
+  "closes": "18:00",
+  "closed_dates": [],
+  "services": {
+    "standard": {
+      "name": "Standard bike service",
+      "minutes": 60
+    },
+    "quick": {
+      "name": "Oil change / quick service",
+      "minutes": 30
+    },
+    "diagnostic": {
+      "name": "Diagnostic inspection",
+      "minutes": 90
+    }
+  }
+}

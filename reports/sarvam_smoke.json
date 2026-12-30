@@ -1,0 +1,127 @@
+{
+  "mode": "sarvam_streaming_synthetic_and_licensed_public",
+  "warning": "Tiny development comparison; no real user microphone or playback.",
+  "public": {
+    "en": {
+      "samples": 1,
+      "missing": 0,
+      "word_errors": 2,
+      "words": 15,
+      "char_errors": 2,
+      "chars": 78,
+      "wer": 0.13333333333333333,
+      "cer": 0.02564102564102564
+    },
+    "ta": {
+      "samples": 1,
+      "missing": 0,
+      "word_errors": 7,
+      "words": 18,
+      "char_errors": 8,
+      "chars": 159,
+      "wer": 0.3888888888888889,
+      "cer": 0.050314465408805034
+    }
+  },
+  "synthetic": {
+    "en": {
+      "samples": 1,
+      "missing": 0,
+      "word_errors": 2,
+      "words": 4,
+      "char_errors": 4,
+      "chars": 16,
+      "wer": 0.5,
+      "cer": 0.25
+    },
+    "ta": {
+      "samples": 1,
+      "missing": 0,
+      "word_errors": 5,
+      "words": 4,
+      "char_errors": 20,
+      "chars": 26,
+      "wer": 1.25,
+      "cer": 0.7692307692307693
+    },
+    "mix": {
+      "samples": 1,
+      "missing": 0,
+      "word_errors": 5,
+      "words": 5,
+      "char_errors": 11,
+      "chars": 35,
+      "wer": 1.0,
+      "cer": 0.3142857142857143
+    }
+  },
+  "results": [
+    {
+      "source": "synthetic",
+      "id": "en-01",
+      "language": "en",
+      "reference": "Friday at ten AM",
+      "transcript": "Friday at 10 a.",
+      "elapsed_ms": 9990.011700021569,
+      "model": "saaras:v4",
+      "partials": 3,
+      "uncertain": false
+    },
+    {
+      "source": "synthetic",
+      "id": "ta-01",
+      "language": "ta",
+      "reference": "சனிக்கிழமை காலை 10 மணிக்கு",
+      "transcript": "சோனிக், நீ மைக்காலைப் பாத்து மோனிக்கா.",
+      "elapsed_ms": 3706.0192999779247,
+      "model": "saaras:v4",
+      "partials": 0,
+      "uncertain": false
+    },
+    {
+      "source": "synthetic",
+      "id": "mix-01",
+      "language": "mix",
+      "reference": "Saturday morning ku change pannunga",
+      "transcript": "Saturday morning, 2 change, but on.",
+      "elapsed_ms": 3602.9561000177637,
+      "model": "saaras:v4",
+      "partials": 4,
+      "uncertain": false
+    },
+    {
+      "source": "public",
+      "id": "1548",
+      "language": "en",
+      "reference": "when you call someone who is thousands of miles away you are using a satellite",
+      "transcript": "When you call someone who is thousands of miles away, you are using a satellite.",
+      "elapsed_ms": 10660.47180001624,
+      "model": "saaras:v4",
+      "partials": 12,
+      "uncertain": false
+    },
+    {
+      "source": "public",
+      "id": "1644",
+      "language": "ta",
+      "reference": "\"கருத்து கேட்டபோது \"விசாரணையின் போது மைக் அதிகளவு பேசுகிறார்.. நான் விசாரணைக்காக தயாராகி கொண்டிருந்ததால் அவர் கூறியதை நான் கேட்கவில்லை\" என்று மில்லர் கூறினார். ",
+      "transcript": "கருத்து கேட்டபோது விசாரணையின் போது மைக் அதிக அளவு பேசுகிறார். நான் விசாரணைக்காக தயாராகிக் கொண்டிருந்ததால் அவர் கூறியதை நான் கேட்கவில்லை என்று மில்லர் கூறினார்.",
+      "elapsed_ms": 17382.402399991406,
+      "model": "saaras:v4",
+      "partials": 31,
+      "uncertain": false
+    }
+  ],
+  "streamed_tts": [
+    {
+      "language": "en",
+      "pcm_bytes": 188160,
+      "first_frame_ms": 634.88
+    },
+    {
+      "language": "ta",
+      "pcm_bytes": 119040,
+      "first_frame_ms": 512.25
+    }
+  ]
+}

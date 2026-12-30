@@ -1,0 +1,30 @@
+{
+  "mode": "real_local_synthetic_voice_websocket",
+  "expected": "sat10",
+  "stages": [
+    {
+      "stage": "proposal",
+      "reference": "Saturday morning",
+      "transcript": "Saturday morning.",
+      "requires_review": false,
+      "recognition_ms": 441.22,
+      "pending": "sat10",
+      "booking": null,
+      "reply_bytes": 182400,
+      "readback_acknowledged": true
+    },
+    {
+      "stage": "confirmation",
+      "reference": "yes please",
+      "transcript": "Yes, please.",
+      "requires_review": false,
+      "recognition_ms": 364.95,
+      "pending": null,
+      "booking": "sat10",
+      "reply_bytes": 252480,
+      "readback_acknowledged": true
+    }
+  ],
+  "booking": "sat10",
+  "passed": true
+}

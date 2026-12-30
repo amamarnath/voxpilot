@@ -1,0 +1,62 @@
+# Local-only synthetic deployment. Managed loopback smoke verified with Docker.
+services:
+  database:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: voxpilot
+      POSTGRES_DB: voxpilot
+      POSTGRES_PASSWORD: ${VOXPILOT_PG_PASSWORD:-}
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U voxpilot -d voxpilot"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    mem_limit: 384m
+    networks: [private]
+  api:
+    build: .
+    depends_on:
+      database:
+        condition: service_healthy
+    environment:
+      VOXPILOT_PROFILE: deployment
+      VOXPILOT_SCHEDULE_MODE: service
+      VOXPILOT_AUTH_MODE: ${VOXPILOT_AUTH_MODE:-demo}
+      VOXPILOT_DATABASE_URL: postgresql+psycopg://voxpilot:${VOXPILOT_PG_PASSWORD:-}@database:5432/voxpilot
+      VOXPILOT_ALLOWED_ORIGIN: http://127.0.0.1:5179
+      VOXPILOT_STORE_AUDIO: "false"
+      VOXPILOT_ALLOW_EXTERNAL: "false"
+      VOXPILOT_ALLOW_EXTERNAL_AUDIO: "false"
+      VOXPILOT_STT: "off"
+      VOXPILOT_TTS: local_browser
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen(urllib.request.Request('http://127.0.0.1:8012/ready', headers={'Host':'127.0.0.1:5179'}), timeout=5).close()"]
+      interval: 10s
+      timeout: 6s
+      retries: 5
+      start_period: 15s
+    mem_limit: 768m
+    networks: [private]
+  console:
+    build:
+      context: ./console
+    depends_on:
+      api:
+        condition: service_healthy
+    ports: ["127.0.0.1:5179:8080"]
+    mem_limit: 128m
+    networks: [private, ingress]
+  redis:
+    image: redis:7-alpine
+    profiles: [coordination]
+    command: ["redis-server","--save","","--appendonly","no","--maxmemory","64mb","--maxmemory-policy","allkeys-lru"]
+    mem_limit: 128m
+    networks: [private]
+networks:
+  private:
+    internal: true
+  ingress: {}
+volumes:
+  data:

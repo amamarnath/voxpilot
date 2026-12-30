@@ -1,0 +1,4 @@
+import type {Call} from "../api/types";
+export function Calls({items,selected,onSelect}:{items:Call[];selected:string|null;onSelect:(id:string)=>void}){
+ return <section className="panel"><h2>Calls</h2><p className="muted">Verified fictional accounts and authoritative reservation status.</p>{!items.length?<div className="empty">No customer calls yet. Start the persistent voice lab with a demo customer.</div>:<div className="calls">{items.map(c=><button className={"call "+(selected===c.call_id?"selected":"")} key={c.call_id} onClick={()=>onSelect(c.call_id)}><span className="avatar">{c.customer.slice(-1).toUpperCase()}</span><span><strong>{c.customer}</strong><small>{c.language.toUpperCase()} · revision {c.version}</small></span><span className={"badge "+(c.paused?"amber":c.booking?"green":"neutral")}>{c.paused?"Review":c.booking?"Booked":"Open"}</span></button>)}</div>}</section>;
+}

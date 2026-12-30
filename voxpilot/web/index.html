@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VoxPilot · Bike service desk</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <header><div class="wrap top">
+    <div class="brand"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36">
+      <rect width="36" height="36" rx="11" fill="#4539ce"/>
+      <path d="M8 13v6m5-10v15m5-9v13m5-16v11m5-15v8" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    </svg>VoxPilot</div>
+    <span class="tag"><i></i> Local simulation</span>
+    <button id="reset" type="button" class="plain">
+      <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9a7 7 0 1 1 2 6M3 4v5h5"/></svg>
+      New call
+    </button>
+  </div></header>
+  <main class="wrap">
+    <div class="heading">
+      <div><h1>Bike service desk</h1>
+        <p>Try a booking in English, change it in Tanglish and confirm in Tamil.</p>
+      </div>
+      <button class="primary" id="step" type="button">Try the example</button>
+    </div>
+    <div class="layout">
+      <section class="panel conversation" aria-labelledby="talk-title">
+        <div class="studio">
+          <div class="eq" aria-hidden="true" id="bars"></div>
+          <div class="studio-top"><div>
+            <div class="overline" id="mode">TEXT MODE</div>
+            <h2 id="talk-title">Conversation</h2>
+          </div>
+          <button id="play" type="button">
+            <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8h3l5-4v12l-5-4H2ZM13 7q3 3 0 6M15 4q6 6 0 12"/></svg>
+            <span>Read reply</span>
+          </button></div>
+        </div>
+        <div class="log" id="log" role="log" aria-label="Call transcript"></div>
+        <div class="composer">
+          <div class="options"><label for="voiceLang">Dictation</label>
+            <select id="voiceLang" aria-label="Dictation language">
+              <option value="en-US">English</option><option value="ta-IN">தமிழ்</option>
+            </select>
+            <button type="button" class="link" id="staff">Ask for staff</button>
+          </div>
+          <form id="turn">
+            <button type="button" id="mic" aria-label="Start on-device dictation" title="Dictate on this device">
+              <svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><rect x="7" y="2" width="6" height="10" rx="3"/><path d="M4 9a6 6 0 0 0 12 0M10 15v3M7 18h6"/></svg>
+            </button>
+            <input id="text" aria-label="Your message" autocomplete="off" maxlength="240" placeholder="Try “Friday 10 AM”">
+            <button type="submit" id="send" class="primary" aria-label="Send message">
+              <svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M10 16V4M4 10l6-6 6 6"/></svg>
+            </button>
+          </form>
+          <div class="hint" id="notice" role="status">Dictation uses an installed language pack. You review the text before sending.</div>
+          <button id="retry" type="button" class="plain" hidden>Retry same turn</button>
+        </div>
+      </section>
+      <aside>
+        <section class="panel schedule" aria-labelledby="schedule-title">
+          <div class="line"><h2 id="schedule-title">Service slots</h2><span class="note">IST · Jan 2027</span></div>
+          <div class="days">
+            <strong>Fri 8</strong><button data-slot="fri10">10 AM</button><button data-slot="fri15">3 PM</button>
+            <strong>Sat 9</strong><button data-slot="sat10">10 AM</button><button data-slot="sat15">3 PM</button>
+          </div>
+          <div id="slotState" aria-live="polite">
+            <div class="record"><div class="overline">PROPOSED</div><strong id="proposed">Choose a time</strong></div>
+            <div class="record saved"><div class="overline">CONFIRMED</div><strong id="confirmed">No booking</strong></div>
+          </div>
+          <div class="actions">
+            <button type="button" class="primary" id="confirm" disabled>Confirm</button>
+            <button type="button" class="plain" id="decline" disabled>Decline</button>
+          </div>
+          <button type="button" class="link" id="cancel" hidden>Request cancellation</button>
+        </section>
+        <section class="panel trace"><div class="line">
+          <h2>Decision log</h2><span class="note" id="count">0 turns</span>
+        </div>
+        <ol id="events"><li>Waiting for your first message</li></ol></section>
+      </aside>
+    </div>
+    <footer>Practice with sample data. This local demo uses a fixed phrase list and simulated dates. It never contacts a shop.</footer>
+  </main>
+</body>
+</html>

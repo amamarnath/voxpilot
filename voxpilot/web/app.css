@@ -1,0 +1,97 @@
+:root{font-family:"Segoe UI",system-ui,sans-serif;color:#1c2037;background:#f4f5fa;font-size:16px;--sub:#5b6279;--line:#dfe2ed;--violet:#493dd0;--mint:#006958}
+*{box-sizing:border-box}
+body,p,h1,h2,ol{margin:0}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:white;border:1px solid var(--line);border-radius:11px;font-size:14px;font-weight:600;padding:10px 15px;transition:background .16s}
+button:hover:not(:disabled){background:#efeffb}
+button[hidden]{display:none}
+button:disabled{cursor:default;opacity:.5}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #958cff;outline-offset:2px}
+button svg{stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.primary{background:var(--violet);border-color:transparent;color:#fff}
+.primary:hover:not(:disabled){background:#362baf}
+.link{background:none;border:0;color:var(--violet);padding:5px 2px}
+.wrap{max-width:1160px;width:92%;margin:auto}
+header{border-bottom:1px solid var(--line);background:white}
+.top,.brand,.heading,.line,.studio-top,.options,.tag,form,.actions{display:flex;align-items:center}
+.top{height:74px;gap:22px}
+.brand{gap:10px;font-weight:750;font-size:24px;letter-spacing:-1px;margin-right:auto}
+.tag{font-size:13px;color:var(--mint);font-weight:600;gap:7px}
+.tag i{width:7px;height:7px;border-radius:100%;background:#06937d}
+.heading,.line,.studio-top{justify-content:space-between;gap:12px}
+.heading{margin:30px 0 24px}
+h1{font-size:clamp(28px,3vw,38px);letter-spacing:-1.4px;line-height:1.17;margin-bottom:8px}
+p{font-size:15px;line-height:1.5;color:var(--sub)}
+#step{min-height:46px;padding:12px 18px;flex-shrink:0}
+.layout{display:grid;grid-template-columns:minmax(0,1.57fr) minmax(355px,1fr);gap:22px;align-items:stretch}
+.panel{background:white;border:1px solid var(--line);border-radius:20px;box-shadow:0 4px 12px #20254b05;overflow:hidden}
+.conversation{display:flex;flex-direction:column;min-width:0}
+.studio{position:relative;background:linear-gradient(110deg,#181b45 2%,#302479 84%,#4838af);color:white;overflow:hidden}
+.studio-top{position:relative;padding:25px 26px 28px}
+.overline{font-size:11px;letter-spacing:1.25px;font-weight:700}
+.studio .overline{color:#c8c6ff;margin-bottom:6px}
+h2{font-size:19px;font-weight:650;letter-spacing:-.5px}
+.studio h2{font-size:23px}
+#play{background:#211b5bba;border:1px solid #ffffff60;font-size:13px;color:white}
+#play:hover{background:#382d8b}
+.eq{position:absolute;width:48%;display:flex;align-items:center;justify-content:space-around;height:100%;top:2%;right:6%;transform:rotate(-8deg);opacity:.55}
+.eq b{display:block;width:3px;border-radius:8px;background:#9e98ff}
+.eq b:nth-child(4n){background:#8edce9}
+.eq.active b{animation:beat .45s alternate infinite ease-out}
+.eq.active b:nth-child(3n){animation-delay:-.22s}
+@keyframes beat{to{transform:scaleY(.22)}}
+@media(prefers-reduced-motion:reduce){.eq.active b{animation:none}}
+.log{padding:21px 25px;overflow:auto;flex:1 0 260px;height:0;min-height:240px;max-height:435px;scrollbar-width:thin}
+.entry{max-width:89%;width:fit-content;margin-bottom:15px}
+.entry small{display:block;color:var(--sub);font-size:12px;font-weight:600;margin-bottom:5px}
+.bubble{font-size:15px;line-height:1.55;background:#f0f2f8;border-radius:4px 14px 14px;padding:11px 15px;overflow-wrap:anywhere}
+.entry.mine{margin-left:auto}
+.mine small{text-align:right}
+.mine .bubble{background:#eae7ff;color:#332a8b;border-radius:14px 4px 14px 14px}
+.composer{border-top:1px solid #edf0f6;padding:12px 23px 17px}
+.options{gap:6px;margin-bottom:9px;font-size:13px;color:var(--sub)}
+select{border:none;background:white;font-weight:600;max-width:95px}
+#staff{margin-left:auto;font-size:13px}
+form{gap:8px;background:#fafaff;border:1px solid #d5d8e8;border-radius:14px;padding:6px}
+#send,#mic{width:39px;height:39px;flex-shrink:0;padding:0}
+#mic{border:0;background:#eae8ff;color:var(--violet)}
+#mic.recording{background:#ffe5e5;color:#a21632}
+input{min-width:0;flex:1;padding:5px;border:0;background:transparent;font-size:15px}
+.hint,.note,footer{font-size:12px;color:var(--sub);line-height:1.5}
+.hint{margin-top:9px;min-height:18px}
+#retry{margin-top:8px}
+aside{display:flex;flex-direction:column;gap:16px}
+.schedule,.trace{padding:22px 24px}
+.days{display:grid;grid-template-columns:.8fr 1fr 1fr;gap:9px;align-items:center;margin:19px 0 21px}
+.days strong{font-size:14px;font-weight:600}
+.days button{font-size:14px;padding-inline:8px}
+.days [data-mark=proposed]{color:#4234c1;border-color:#7d70e6;background:#f2f0ff}
+.days [data-mark=booked]{color:var(--mint);border-color:#48ae9e;background:#e2f6f0}
+#slotState{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.record{color:var(--violet)}
+.record.saved{color:var(--mint)}
+.record strong{display:block;font-size:15px;letter-spacing:-.25px;margin-top:6px;color:#20263c}
+.actions{gap:10px;margin-top:17px}
+.actions button{flex:1;min-height:42px}
+#cancel{margin-top:10px;font-size:13px;color:#9a3f45}
+.trace{flex:1}
+ol{list-style:none;padding:0;margin-top:13px;max-height:126px;overflow:auto}
+li{font-size:13px;color:var(--sub);padding:7px 0;display:flex;align-items:center;gap:10px}
+li span{font-size:11px;font-variant-numeric:tabular-nums;color:#614ec1;font-weight:700}
+li:first-child:not(:only-child){color:#23273a;font-weight:600}
+footer{text-align:center;padding:20px 4px 24px}
+@media(max-width:830px){
+ .layout{grid-template-columns:1fr;gap:14px}.wrap{max-width:660px}
+ .heading{margin:22px 0;flex-wrap:wrap;gap:14px}
+ .log{flex-basis:265px}.composer{padding-inline:16px}.top{height:64px}
+ aside{gap:14px}.brand{font-size:21px}.brand svg{width:30px}
+}
+@media(max-width:510px){
+ .top{gap:7px}.tag{font-size:0;gap:0}.tag i{display:none}
+ .studio-top,.schedule,.trace{padding:19px 16px}.log{padding:16px}
+ h1{font-size:29px}.heading p{font-size:14px}#step{width:100%}
+ .studio h2{font-size:19px}.actions button{padding:10px}
+ .days{gap:7px}.days button{padding:10px 5px}
+ #reset,#play{padding:9px 10px;font-size:13px}
+ .entry{max-width:96%}.bubble{font-size:14px}
+}

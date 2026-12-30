@@ -1,0 +1,12 @@
+# Data boundaries
+Use fictional customers and appointments only. The server runs on loopback, with explicit origin checks, HTTP-only session cookies, account ownership, and separate operator authentication. Demo access codes are public fixtures, not production credentials. Recording is disabled; PCM is transient and the local speech worker writes no audio files. Do not enable microphone capture without permission.
+ 
+Session tokens are hashed and expire after eight hours. Preferences require consent, expire after 30 days, and support deletion. Durable synthetic bookings and receipts remain until the owner retires the database; there is no automated deletion of those ledgers. Keep var/ private. Do not overwrite or delete an active database to troubleshoot. Telemetry retains a bounded 256-event in-memory buffer with hashed trace IDs, outcome labels and elapsed times only. It excludes raw messages, PCM, credentials and tool payloads. Opt-in live LLM use would send minimal typed context to the selected provider and requires separate authorization.
+ 
+This is not a production privacy compliance claim; real identity providers, retention/deletion schedule, security review, consent, TLS and infrastructure testing would be necessary before real data.
+
+An optional cloud ASR adapter may transmit utterance WAV bytes to Groq only after a separately enabled startup flag and explicit browser consent. Default local or off mode never sends audio; no recording files are created. The cloud provider handles uploaded audio according to its own terms; never use real customer data in this project.
+
+Optional Sarvam speech sends transient audio for recognition and fictional reply text for synthesis after explicit browser consent; it is off by default. No local recording is stored. The LiveKit experiment is loopback-only with private credentials. Managed local passwords use salted scrypt and rate-limited login; real identity proof and production TLS are not yet verified.
+
+In-memory utterance replay (`voxpilot/web/replay.mjs`) stores up to 5 recent utterances (max 14 s each) solely inside browser RAM as temporary WAV blobs so the caller can hear what was sent to speech recognition. It never writes to disk, `localStorage`, `IndexedDB`, or server storage, and clears immediately on Clear, End call, toggle-off, or page unload. Live headphone mic monitoring is off by default. Prometheus `/metrics`, W3C trace spans, and the operator SSE stream strictly drop raw transcripts, audio payloads, and credentials.

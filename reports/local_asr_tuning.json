@@ -1,0 +1,409 @@
+{
+  "warning": "Five development clips, not held-out benchmark; no training",
+  "profiles": [
+    {
+      "profile": "baseline",
+      "beam": 1,
+      "forced_hint": false,
+      "public": {
+        "en": {
+          "samples": 1,
+          "missing": 0,
+          "word_errors": 4,
+          "words": 15,
+          "char_errors": 4,
+          "chars": 78,
+          "wer": 0.26666666666666666,
+          "cer": 0.05128205128205128
+        },
+        "ta": {
+          "samples": 1,
+          "missing": 0,
+          "word_errors": 16,
+          "words": 18,
+          "char_errors": 72,
+          "chars": 159,
+          "wer": 0.8888888888888888,
+          "cer": 0.4528301886792453
+        }
+      },
+      "synthetic": {
+        "en": {
+          "samples": 1,
+          "missing": 0,
+          "word_errors": 4,
+          "words": 4,
+          "char_errors": 12,
+          "chars": 16,
+          "wer": 1.0,
+          "cer": 0.75
+        },
+        "ta": {
+          "samples": 1,
+          "missing": 0,
+          "word_errors": 9,
+          "words": 4,
+          "char_errors": 37,
+          "chars": 26,
+          "wer": 2.25,
+          "cer": 1.4230769230769231
+        },
+        "mix": {
+          "samples": 1,
+          "missing": 0,
+          "word_errors": 4,
+          "words": 5,
+          "char_errors": 14,
+          "chars": 35,
+          "wer": 0.8,
+          "cer": 0.4
+        }
+      },
+      "rows": [
+        {
+          "language": "en",
+          "reference": "when you call someone who is thousands of miles away you are using a satellite",
+          "transcript": "When you call someone who is thousands of miles away, you're using a satellite.",
+          "source": "public",
+          "elapsed_ms": 589.87,
+          "detected": "en"
+        },
+        {
+          "language": "ta",
+          "reference": "\"கருத்து கேட்டபோது \"விசாரணையின் போது மைக் அதிகளவு பேசுகிறார்.. நான் விசாரணைக்காக தயாராகி கொண்டிருந்ததால் அவர் கூறியதை நான் கேட்கவில்லை\" என்று மில்லர் கூறினார். ",
+          "transcript": "கருத்துக்கேட்ட போகிறேன் நேன் போகிறோம் மைக்காதிக்கால் பேசிக்கிறார். நான் விசார் எனக்காகத் தயாராகிறாய் கொண்டிருந்ததால் வருக்கிறாய் என்று என்று மில் இருக்கிறார்.",
+          "source": "public",
+          "elapsed_ms": 780.67,
+          "detected": "ta"
+        },
+        {
+          "language": "en",
+          "reference": "Friday at ten AM",
+          "transcript": "Fly back to me.",
+          "source": "synthetic",
+          "elapsed_ms": 718.72,
+          "detected": "en"
+        },
+        {
+          "language": "ta",
+          "reference": "சனிக்கிழமை காலை 10 மணிக்கு",
+          "transcript": "S'en dit qu'il a maica, et pas de maica.",
+          "source": "synthetic",
+          "elapsed_ms": 778.26,
+          "detected": "fr"
+        },
+        {
+          "language": "mix",
+          "reference": "Saturday morning ku change pannunga",
+          "transcript": "Saturday morning, QK in Japan.",
+          "source": "synthetic",
+          "elapsed_ms": 754.43,
+          "detected": "en"
+        }
+      ]
+    },
+    {
+      "profile": "hint-beam1",
+      "beam": 1,
+      "forced_hint": true,
+      "public": {
+        "en": {
+          "samples": 1,
+          "missing": 0,
+          "word_errors": 4,
+          "words": 15,
+          "char_errors": 4,
+          "chars": 78,
+          "wer": 0.26666666666666666,
+          "cer": 0.05128205128205128
+        },
+        "ta": {
+          "samples": 1,
+          "missing": 0,
+          "word_errors": 16,
+          "words": 18,
+          "char_errors": 72,
+          "chars": 159,
+          "wer": 0.8888888888888888,
+          "cer": 0.4528301886792453
+        }
+      },
+      "synthetic": {
+        "en": {
+          "samples": 1,
+          "missing": 0,
+          "word_errors": 4,
+          "words": 4,
+          "char_errors": 12,
+          "chars": 16,
+          "wer": 1.0,
+          "cer": 0.75
+        },
+        "ta": {
+          "samples": 1,
+          "missing": 0,
+          "word_errors": 4,
+          "words": 4,
+          "char_errors": 27,
+          "chars": 26,
+          "wer": 1.0,
+          "cer": 1.0384615384615385
+        },
+        "mix": {
+          "samples": 1,
+          "missing": 0,
+          "word_errors": 4,
+          "words": 5,
+          "char_errors": 14,
+          "chars": 35,
+          "wer": 0.8,
+          "cer": 0.4
+        }
+      },
+      "rows": [
+        {
+          "language": "en",
+          "reference": "when you call someone who is thousands of miles away you are using a satellite",
+          "transcript": "When you call someone who is thousands of miles away, you're using a satellite.",
+          "source": "public",
+          "elapsed_ms": 439.11,
+          "detected": "en"
+        },
+        {
+          "language": "ta",
+          "reference": "\"கருத்து கேட்டபோது \"விசாரணையின் போது மைக் அதிகளவு பேசுகிறார்.. நான் விசாரணைக்காக தயாராகி கொண்டிருந்ததால் அவர் கூறியதை நான் கேட்கவில்லை\" என்று மில்லர் கூறினார். ",
+          "transcript": "கருத்துக்கேட்ட போகிறேன் நேன் போகிறோம் மைக்காதிக்கால் பேசிக்கிறார். நான் விசார் எனக்காகத் தயாராகிறாய் கொண்டிருந்ததால் வருக்கிறாய் என்று என்று மில் இருக்கிறார்.",
+          "source": "public",
+          "elapsed_ms": 887.94,
+          "detected": "ta"
+        },
+        {
+          "language": "en",
+          "reference": "Friday at ten AM",
+          "transcript": "Fly back to me.",
+          "source": "synthetic",
+          "elapsed_ms": 318.16,
+          "detected": "en"
+        },
+        {
+          "language": "ta",
+          "reference": "சனிக்கிழமை காலை 10 மணிக்கு",
+          "transcript": "சொல்லிக்கிறாய் காற்றாய் பார்த்து மாடிக்கும்.",
+          "source": "synthetic",
+          "elapsed_ms": 516.89,
+          "detected": "ta"
+        },
+        {
+          "language": "mix",
+          "reference": "Saturday morning ku change pannunga",
+          "transcript": "Saturday morning, QK in Japan.",
+          "source": "synthetic",
+          "elapsed_ms": 772.67,
+          "detected": "en"
+        }
+      ]
+    },
+    {
+      "profile": "hint-beam3",
+      "beam": 3,
+      "forced_hint": true,
+      "public": {
+        "en": {
+          "samples": 1,
+          "missing": 0,
+          "word_errors": 4,
+          "words": 15,
+          "char_errors": 4,
+          "chars": 78,
+          "wer": 0.26666666666666666,
+          "cer": 0.05128205128205128
+        },
+        "ta": {
+          "samples": 1,
+          "missing": 0,
+          "word_errors": 18,
+          "words": 18,
+          "char_errors": 70,
+          "chars": 159,
+          "wer": 1.0,
+          "cer": 0.44025157232704404
+        }
+      },
+      "synthetic": {
+        "en": {
+          "samples": 1,
+          "missing": 0,
+          "word_errors": 4,
+          "words": 4,
+          "char_errors": 12,
+          "chars": 16,
+          "wer": 1.0,
+          "cer": 0.75
+        },
+        "ta": {
+          "samples": 1,
+          "missing": 0,
+          "word_errors": 4,
+          "words": 4,
+          "char_errors": 32,
+          "chars": 26,
+          "wer": 1.0,
+          "cer": 1.2307692307692308
+        },
+        "mix": {
+          "samples": 1,
+          "missing": 0,
+          "word_errors": 5,
+          "words": 5,
+          "char_errors": 15,
+          "chars": 35,
+          "wer": 1.0,
+          "cer": 0.42857142857142855
+        }
+      },
+      "rows": [
+        {
+          "language": "en",
+          "reference": "when you call someone who is thousands of miles away you are using a satellite",
+          "transcript": "When you call someone who is thousands of miles away, you're using a satellite.",
+          "source": "public",
+          "elapsed_ms": 455.38,
+          "detected": "en"
+        },
+        {
+          "language": "ta",
+          "reference": "\"கருத்து கேட்டபோது \"விசாரணையின் போது மைக் அதிகளவு பேசுகிறார்.. நான் விசாரணைக்காக தயாராகி கொண்டிருந்ததால் அவர் கூறியதை நான் கேட்கவில்லை\" என்று மில்லர் கூறினார். ",
+          "transcript": "கருத்துக் கேட்டப் போகிறேன் நேன் போதும் மைக்காதிக் காதில் அலவு பேசிக்கிறார் நான் விசார் எனக்காகத் தயாராகிக் கொண்டிருந்ததால் வருக்கிறீர்களை நான் கேட்க விள்ளை என்று மில் இருக்கிறீர்களா?",
+          "source": "public",
+          "elapsed_ms": 1239.46,
+          "detected": "ta"
+        },
+        {
+          "language": "en",
+          "reference": "Friday at ten AM",
+          "transcript": "Fly back to me.",
+          "source": "synthetic",
+          "elapsed_ms": 389.07,
+          "detected": "en"
+        },
+        {
+          "language": "ta",
+          "reference": "சனிக்கிழமை காலை 10 மணிக்கு",
+          "transcript": "சொல்லிக்கிறாய் காற்றாய் பார்த்துமாக இருக்கிறது.",
+          "source": "synthetic",
+          "elapsed_ms": 566.53,
+          "detected": "ta"
+        },
+        {
+          "language": "mix",
+          "reference": "Saturday morning ku change pannunga",
+          "transcript": "Saturday morning, coup can't be burned.",
+          "source": "synthetic",
+          "elapsed_ms": 759.28,
+          "detected": "en"
+        }
+      ]
+    },
+    {
+      "profile": "hint-beam5",
+      "beam": 5,
+      "forced_hint": true,
+      "public": {
+        "en": {
+          "samples": 1,
+          "missing": 0,
+          "word_errors": 4,
+          "words": 15,
+          "char_errors": 4,
+          "chars": 78,
+          "wer": 0.26666666666666666,
+          "cer": 0.05128205128205128
+        },
+        "ta": {
+          "samples": 1,
+          "missing": 0,
+          "word_errors": 18,
+          "words": 18,
+          "char_errors": 71,
+          "chars": 159,
+          "wer": 1.0,
+          "cer": 0.44654088050314467
+        }
+      },
+      "synthetic": {
+        "en": {
+          "samples": 1,
+          "missing": 0,
+          "word_errors": 4,
+          "words": 4,
+          "char_errors": 12,
+          "chars": 16,
+          "wer": 1.0,
+          "cer": 0.75
+        },
+        "ta": {
+          "samples": 1,
+          "missing": 0,
+          "word_errors": 4,
+          "words": 4,
+          "char_errors": 32,
+          "chars": 26,
+          "wer": 1.0,
+          "cer": 1.2307692307692308
+        },
+        "mix": {
+          "samples": 1,
+          "missing": 0,
+          "word_errors": 5,
+          "words": 5,
+          "char_errors": 15,
+          "chars": 35,
+          "wer": 1.0,
+          "cer": 0.42857142857142855
+        }
+      },
+      "rows": [
+        {
+          "language": "en",
+          "reference": "when you call someone who is thousands of miles away you are using a satellite",
+          "transcript": "When you call someone who is thousands of miles away, you're using a satellite.",
+          "source": "public",
+          "elapsed_ms": 443.99,
+          "detected": "en"
+        },
+        {
+          "language": "ta",
+          "reference": "\"கருத்து கேட்டபோது \"விசாரணையின் போது மைக் அதிகளவு பேசுகிறார்.. நான் விசாரணைக்காக தயாராகி கொண்டிருந்ததால் அவர் கூறியதை நான் கேட்கவில்லை\" என்று மில்லர் கூறினார். ",
+          "transcript": "கருத்துக் கேட்டப் போகிறேன் நேன் போதும் மைக்காதிக் காதில் அலவு பேசிக்கிறார் நான் விசார் எனக்காகத் தயாராகிக் கொண்டிருந்ததால் வருக்கிறீர்களை நான் கேட்க விளை என்று மில் இருக்கிறீர்களா?",
+          "source": "public",
+          "elapsed_ms": 1702.05,
+          "detected": "ta"
+        },
+        {
+          "language": "en",
+          "reference": "Friday at ten AM",
+          "transcript": "Fly back to me.",
+          "source": "synthetic",
+          "elapsed_ms": 382.77,
+          "detected": "en"
+        },
+        {
+          "language": "ta",
+          "reference": "சனிக்கிழமை காலை 10 மணிக்கு",
+          "transcript": "சொல்லிக்கிறாய் காற்றாய் பார்த்துமாக இருக்கிறது.",
+          "source": "synthetic",
+          "elapsed_ms": 607.48,
+          "detected": "ta"
+        },
+        {
+          "language": "mix",
+          "reference": "Saturday morning ku change pannunga",
+          "transcript": "Saturday morning, coup can't be burned.",
+          "source": "synthetic",
+          "elapsed_ms": 857.14,
+          "detected": "en"
+        }
+      ]
+    }
+  ]
+}

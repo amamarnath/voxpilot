@@ -1,0 +1,25 @@
+{
+  "mode": "real_local_synthetic_voice_websocket",
+  "expected": "2026-12-24T10:00~standard",
+  "noise_snr_db": 15.0,
+  "schedule_mode": "service",
+  "stages": [
+    {
+      "stage": "proposal",
+      "reference": "Thursday at ten AM",
+      "transcript": "Thursday at 10am.",
+      "requires_review": true,
+      "recognition_ms": 736.82
+    }
+  ],
+  "booking": null,
+  "passed": false,
+  "runtime_latency": {
+    "asr_final": {
+      "samples": 1,
+      "p50_ms": 736.82,
+      "p95_ms": 736.82
+    }
+  },
+  "latency_note": "Synthetic receiver acknowledgement only; not acoustic human speech latency."
+}

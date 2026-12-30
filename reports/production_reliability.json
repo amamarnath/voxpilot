@@ -1,0 +1,13 @@
+{
+  "full_local_suite_passed": 116,
+  "skipped": 0,
+  "subtests": 5,
+  "full_suite_seconds": 22.93,
+  "frontend": {"vite": "7.3.8", "npm_audit_vulnerabilities": 0, "build_passed": true},
+  "provider_gate": {"max_concurrent_requests": 2, "failure_threshold": 3, "cooldown_seconds": 30, "mocked_recovery_verified": true},
+  "availability_queries_per_populated_day": 2,
+  "revoked_socket_rejected": true,
+  "readiness_failure_returns_503": true,
+  "secret_file_parsing_verified": true,
+  "notes": "Local regression and controlled provider failure tests; not production SLA or independent security certification."
+}

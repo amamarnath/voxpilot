@@ -1,0 +1,50 @@
+{
+  "mode": "real_local_synthetic_voice_websocket",
+  "expected": "2026-12-24T10:00~standard",
+  "noise_snr_db": 15.0,
+  "schedule_mode": "service",
+  "stages": [
+    {
+      "stage": "proposal",
+      "reference": "Thursday at ten AM",
+      "transcript": "Thursday at 10am.",
+      "requires_review": false,
+      "recognition_ms": 810.5,
+      "pending": "2026-12-24T10:00~standard",
+      "booking": null,
+      "reply_bytes": 405120,
+      "readback_acknowledged": true
+    },
+    {
+      "stage": "confirmation",
+      "reference": "yes please",
+      "transcript": "Yes, please.",
+      "requires_review": false,
+      "recognition_ms": 594.41,
+      "pending": null,
+      "booking": "2026-12-24T10:00~standard",
+      "reply_bytes": 475200,
+      "readback_acknowledged": true
+    }
+  ],
+  "booking": "2026-12-24T10:00~standard",
+  "passed": true,
+  "runtime_latency": {
+    "asr_final": {
+      "samples": 2,
+      "p50_ms": 594.41,
+      "p95_ms": 810.5
+    },
+    "turn_playback": {
+      "samples": 2,
+      "p50_ms": 1009.14,
+      "p95_ms": 3801.65
+    },
+    "reply_playback": {
+      "samples": 2,
+      "p50_ms": 397.59,
+      "p95_ms": 418.99
+    }
+  },
+  "latency_note": "Synthetic receiver acknowledgement only; not acoustic human speech latency."
+}

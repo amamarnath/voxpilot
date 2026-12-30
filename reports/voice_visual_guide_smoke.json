@@ -1,0 +1,16 @@
+{
+  "actual_chrome_offline": true,
+  "first_time_choices": true,
+  "new_user_steps": 6,
+  "back_next": true,
+  "returning_skip": true,
+  "reload_persistence": true,
+  "reopen_guide": true,
+  "desktop_mobile_booking": true,
+  "synthetic_mic_actual_asr": true,
+  "wave_nonzero_changes": 12,
+  "wave_reset_on_end": true,
+  "node_tests_passed": 14,
+  "physical_microphone_used": false,
+  "external_provider_used": false
+}

@@ -1,0 +1,36 @@
+{
+  "mode": "live_llm_synthetic_smoke",
+  "model": "openai/gpt-oss-20b",
+  "cases": 3,
+  "passed": 2,
+  "requests": 3,
+  "successful_responses": 2,
+  "request_elapsed_ms": [
+    1414.29,
+    1691.5,
+    1325.59
+  ],
+  "results": [
+    {
+      "language": "en",
+      "provider_attempted": true,
+      "proposal": "sat10",
+      "booking": "sat10",
+      "passed": true
+    },
+    {
+      "language": "ta",
+      "provider_attempted": true,
+      "proposal": null,
+      "booking": null,
+      "passed": false
+    },
+    {
+      "language": "mix",
+      "provider_attempted": true,
+      "proposal": "sat10",
+      "booking": "sat10",
+      "passed": true
+    }
+  ]
+}

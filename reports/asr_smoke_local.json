@@ -1,0 +1,70 @@
+{
+  "mode": "synthetic_espeak_local",
+  "warning": "Synthetic pronunciation only; not actual human voice accuracy.",
+  "languages": {
+    "en": {
+      "samples": 1,
+      "missing": 0,
+      "word_errors": 4,
+      "words": 4,
+      "char_errors": 12,
+      "chars": 16,
+      "wer": 1.0,
+      "cer": 0.75
+    },
+    "ta": {
+      "samples": 1,
+      "missing": 0,
+      "word_errors": 13,
+      "words": 4,
+      "char_errors": 54,
+      "chars": 26,
+      "wer": 3.25,
+      "cer": 2.076923076923077
+    },
+    "mix": {
+      "samples": 1,
+      "missing": 0,
+      "word_errors": 4,
+      "words": 5,
+      "char_errors": 14,
+      "chars": 35,
+      "wer": 0.8,
+      "cer": 0.4
+    }
+  },
+  "silence": {
+    "observed": true,
+    "empty": true,
+    "uncertain": true
+  },
+  "rows": [
+    {
+      "id": "en-01",
+      "language": "en",
+      "reference": "Friday at ten AM",
+      "transcript": "Fly back to me.",
+      "uncertain": false,
+      "elapsed_ms": 1375.15,
+      "model": "Systran/faster-whisper-tiny@d90ca5fe260221311c53c58e660288d3deb8d356"
+    },
+    {
+      "id": "ta-01",
+      "language": "ta",
+      "reference": "சனிக்கிழமை காலை 10 மணிக்கு",
+      "transcript": "S'en dit qu'il a maiss de la main, pas de maiss de coeur.",
+      "uncertain": true,
+      "elapsed_ms": 1055.71,
+      "model": "Systran/faster-whisper-tiny@d90ca5fe260221311c53c58e660288d3deb8d356"
+    },
+    {
+      "id": "mix-01",
+      "language": "mix",
+      "reference": "Saturday morning ku change pannunga",
+      "transcript": "Saturday morning, QK in Japan.",
+      "uncertain": true,
+      "elapsed_ms": 689.49,
+      "model": "Systran/faster-whisper-tiny@d90ca5fe260221311c53c58e660288d3deb8d356"
+    }
+  ]
+}

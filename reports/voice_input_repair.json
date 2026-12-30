@@ -1,0 +1,27 @@
+{
+  "browser_synthetic_mic": {
+    "passed": true,
+    "actual_capture_worklet": true,
+    "actual_websocket": true,
+    "actual_local_asr": true,
+    "proposal_changed": true,
+    "confirmed_booking": false,
+    "physical_microphone": false
+  },
+  "sarvam": {
+    "key_configured": true,
+    "mocked_consent_success_failure": true,
+    "silent_voice_fallback_disabled": true,
+    "new_live_calls": 0
+  },
+  "jitter_buffer_ms": 120,
+  "node_tests_passed": 14,
+  "python": {
+    "passed": 118,
+    "skipped": 0,
+    "subtests": 5,
+    "seconds": 25.48
+  },
+  "postgres_server_stopped": true,
+  "human_voice_quality_verified": false
+}

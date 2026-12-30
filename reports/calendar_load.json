@@ -1,0 +1,40 @@
+{
+  "mode": "local_sqlite_langgraph_synthetic_concurrent_contended_confirmations",
+  "limit": "Synthetic text/control benchmark, not voice or production throughput.",
+  "results": [
+    {
+      "callers": 1,
+      "workers": 1,
+      "accepted": 1,
+      "rejected": 0,
+      "exact_replays": 1,
+      "confirm_p50_ms": 13.1,
+      "confirm_p95_ms": 13.1,
+      "elapsed_ms": 14.71,
+      "passed": true
+    },
+    {
+      "callers": 5,
+      "workers": 5,
+      "accepted": 2,
+      "rejected": 3,
+      "exact_replays": 5,
+      "confirm_p50_ms": 57.11,
+      "confirm_p95_ms": 88.61,
+      "elapsed_ms": 91.5,
+      "passed": true
+    },
+    {
+      "callers": 20,
+      "workers": 8,
+      "accepted": 2,
+      "rejected": 18,
+      "exact_replays": 20,
+      "confirm_p50_ms": 67.1,
+      "confirm_p95_ms": 555.54,
+      "elapsed_ms": 669.02,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

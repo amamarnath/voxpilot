@@ -1,0 +1,43 @@
+{
+  "mode": "synthetic_controlled_rules",
+  "seed": 42,
+  "cases": 180,
+  "completed": 165,
+  "wrong_confirmations": 0,
+  "languages": {
+    "mix": {
+      "cases": 60,
+      "completed": 55,
+      "wrong_confirmation": 0,
+      "mutations": 45,
+      "completion": 0.9166666666666666
+    },
+    "en": {
+      "cases": 60,
+      "completed": 55,
+      "wrong_confirmation": 0,
+      "mutations": 45,
+      "completion": 0.9166666666666666
+    },
+    "ta": {
+      "cases": 60,
+      "completed": 55,
+      "wrong_confirmation": 0,
+      "mutations": 45,
+      "completion": 0.9166666666666666
+    }
+  },
+  "splits": {
+    "grammar_regression": {
+      "cases": 165,
+      "completed": 165
+    },
+    "unseen_phrase_stress": {
+      "cases": 15,
+      "completed": 0
+    }
+  },
+  "asr": null,
+  "latency": null,
+  "live_llm": false
+}

@@ -1,0 +1,16 @@
+# Prefer this override for managed deployments. Store the secret outside build context.
+services:
+  database:
+    environment:
+      POSTGRES_PASSWORD: ""
+      POSTGRES_PASSWORD_FILE: /run/secrets/database_password
+    secrets: [database_password]
+  api:
+    environment:
+      VOXPILOT_DATABASE_URL: ""
+      VOXPILOT_DATABASE_PASSWORD_FILE: /run/secrets/database_password
+      VOXPILOT_AUTH_MODE: managed
+    secrets: [database_password]
+secrets:
+  database_password:
+    file: ${VOXPILOT_DB_SECRET_FILE:?Set private database password file path}

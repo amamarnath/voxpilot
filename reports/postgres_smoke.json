@@ -1,0 +1,24 @@
+{
+  "mode": "real_postgresql_16_15_loopback",
+  "temporary_databases": 3,
+  "integration_tests": 3,
+  "integration_passed": 3,
+  "full_suite_passed": 118,
+  "full_suite_skipped": 0,
+  "subtests_passed": 5,
+  "full_suite_seconds": 25.48,
+  "server_stopped": true,
+  "verified": [
+    "competing legacy bookings",
+    "rolling calendar overlapping capacity",
+    "idempotent receipts",
+    "Alembic migrations",
+    "managed identity",
+    "persistent preferences",
+    "restart recovery",
+    "customer isolation",
+    "operator claim and logout"
+  ],
+  "container_runtime": "Docker Engine 29.10.2 / Compose 5.8.1: managed HTTP smoke and database restart recovery passed",
+  "hosted_ci": "configured; not run or published"
+}

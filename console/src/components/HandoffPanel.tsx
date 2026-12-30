@@ -1,0 +1,4 @@
+import type {Ticket} from "../api/types";
+export function HandoffPanel({tickets,me,onAction,busy}:{tickets:Ticket[];me:string;onAction:(t:Ticket,a:"claim"|"release")=>void;busy:boolean}){
+ return <section className="panel"><h2>Staff review queue</h2><p className="muted">Synthetic requests only. A claim prevents automatic changes.</p>{!tickets.length?<div className="empty">No staff requests yet.</div>:tickets.map(t=><div className="ticket" key={t.id}><div><strong>{t.customer} · {t.reason}</strong><small>{t.state==="claimed"?"Claimed by "+t.operator:"Waiting for review"}</small></div><span className={"badge "+(t.state==="claimed"?"green":"amber")}>{t.state}</span><button disabled={busy||(t.state==="claimed"&&t.operator!==me)||t.state==="resolved"} onClick={()=>onAction(t,t.state==="claimed"?"release":"claim")}>{t.state==="claimed"?"Release":"Claim"}</button></div>)}</section>;
+}

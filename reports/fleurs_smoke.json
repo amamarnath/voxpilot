@@ -1,0 +1,59 @@
+{
+  "dataset": "https://huggingface.co/datasets/google/fleurs",
+  "license": "CC BY 4.0",
+  "split": "validation",
+  "languages": {
+    "en": {
+      "samples": 1,
+      "missing": 0,
+      "word_errors": 4,
+      "words": 15,
+      "char_errors": 4,
+      "chars": 78,
+      "wer": 0.26666666666666666,
+      "cer": 0.05128205128205128
+    },
+    "ta": {
+      "samples": 1,
+      "missing": 0,
+      "word_errors": 16,
+      "words": 18,
+      "char_errors": 72,
+      "chars": 159,
+      "wer": 0.8888888888888888,
+      "cer": 0.4528301886792453
+    }
+  },
+  "rows": [
+    {
+      "id": "1548",
+      "language": "en",
+      "reference": "when you call someone who is thousands of miles away you are using a satellite",
+      "file": "en.wav",
+      "source": "https://huggingface.co/datasets/google/fleurs",
+      "dataset": "google/fleurs",
+      "config": "en_us",
+      "split": "validation",
+      "license": "CC BY 4.0",
+      "transcript": "When you call someone who is thousands of miles away, you're using a satellite.",
+      "model": "Systran/faster-whisper-tiny@d90ca5fe260221311c53c58e660288d3deb8d356",
+      "uncertain": false,
+      "elapsed_ms": 619.39
+    },
+    {
+      "id": "1644",
+      "language": "ta",
+      "reference": "\"கருத்து கேட்டபோது \"விசாரணையின் போது மைக் அதிகளவு பேசுகிறார்.. நான் விசாரணைக்காக தயாராகி கொண்டிருந்ததால் அவர் கூறியதை நான் கேட்கவில்லை\" என்று மில்லர் கூறினார். ",
+      "file": "ta.wav",
+      "source": "https://huggingface.co/datasets/google/fleurs",
+      "dataset": "google/fleurs",
+      "config": "ta_in",
+      "split": "validation",
+      "license": "CC BY 4.0",
+      "transcript": "கருத்துக்கேட்ட போகிறேன் நேன் போகிறோம் மைக்காதிக்கால் பேசிக்கிறார். நான் விசார் எனக்காகத் தயாராகிறாய் கொண்டிருந்ததால் வருக்கிறாய் என்று என்று மில் இருக்கிறார்.",
+      "model": "Systran/faster-whisper-tiny@d90ca5fe260221311c53c58e660288d3deb8d356",
+      "uncertain": false,
+      "elapsed_ms": 963.7
+    }
+  ]
+}

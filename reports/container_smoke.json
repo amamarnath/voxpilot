@@ -1,0 +1,15 @@
+{
+  "mode": "actual_docker_compose_loopback_http",
+  "health": true,
+  "managed_authentication": true,
+  "database_readiness": true,
+  "console": true,
+  "audio_page": true,
+  "unauthenticated_blocked": true,
+  "calendar_proposal": true,
+  "booking_confirmed": true,
+  "idempotent_replay": true,
+  "operator_metrics": true,
+  "passed": true,
+  "database_restart_recovery": true
+}

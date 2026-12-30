@@ -1,0 +1,15 @@
+# Optional explicit cloud speech; base compose remains offline.
+services:
+  api:
+    environment:
+      VOXPILOT_STT: sarvam
+      VOXPILOT_TTS: sarvam
+      VOXPILOT_ALLOW_EXTERNAL_AUDIO: "true"
+      VOXPILOT_SARVAM_KEY_FILE: /run/secrets/sarvam_key
+    secrets: [sarvam_key]
+    networks: [private, provider-egress]
+networks:
+  provider-egress: {}
+secrets:
+  sarvam_key:
+    file: ${VOXPILOT_SARVAM_SECRET_FILE:?Set private Sarvam credential file path}

@@ -1,0 +1,70 @@
+{
+  "mode": "synthetic_espeak_cloud",
+  "warning": "Synthetic pronunciation only; not actual human voice accuracy.",
+  "languages": {
+    "en": {
+      "samples": 1,
+      "missing": 0,
+      "word_errors": 2,
+      "words": 4,
+      "char_errors": 5,
+      "chars": 16,
+      "wer": 0.5,
+      "cer": 0.3125
+    },
+    "ta": {
+      "samples": 1,
+      "missing": 0,
+      "word_errors": 11,
+      "words": 4,
+      "char_errors": 41,
+      "chars": 26,
+      "wer": 2.75,
+      "cer": 1.5769230769230769
+    },
+    "mix": {
+      "samples": 1,
+      "missing": 0,
+      "word_errors": 4,
+      "words": 5,
+      "char_errors": 12,
+      "chars": 35,
+      "wer": 0.8,
+      "cer": 0.34285714285714286
+    }
+  },
+  "silence": {
+    "observed": true,
+    "empty": true,
+    "uncertain": true
+  },
+  "rows": [
+    {
+      "id": "en-01",
+      "language": "en",
+      "reference": "Friday at ten AM",
+      "transcript": "Friday at 10 a.m.",
+      "uncertain": false,
+      "elapsed_ms": 1689.2165999888675,
+      "model": "whisper-large-v3"
+    },
+    {
+      "id": "ta-01",
+      "language": "ta",
+      "reference": "சனிக்கிழமை காலை 10 மணிக்கு",
+      "transcript": "Sonic, give me my car, I have to make a car.",
+      "uncertain": false,
+      "elapsed_ms": 1480.796099989675,
+      "model": "whisper-large-v3"
+    },
+    {
+      "id": "mix-01",
+      "language": "mix",
+      "reference": "Saturday morning ku change pannunga",
+      "transcript": "Saturday morning coup change, but um...",
+      "uncertain": false,
+      "elapsed_ms": 1540.538999994169,
+      "model": "whisper-large-v3"
+    }
+  ]
+}

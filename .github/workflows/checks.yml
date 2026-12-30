@@ -1,0 +1,113 @@
+name: VoxPilot checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  starter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: python -m pip install uv==0.13.12
+      - run: uv run --locked python -m scripts.verify --require-node
+      - run: uv run --locked python -m voxpilot demo
+
+  local-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: python -m pip install uv==0.13.12
+      - run: uv sync --locked
+      - run: uv run --locked ruff check voxpilot tests scripts evaluation
+      - run: uv run --locked python -m pytest -q
+      - run: node --test qa/*.test.mjs
+      - run: npm ci
+        working-directory: console
+      - run: npm run build
+        working-directory: console
+      - run: npx playwright install --with-deps chromium
+        working-directory: console
+      - run: |
+          uv run --locked python -m scripts.start_local --no-browser --fixture > /tmp/voxpilot.log 2>&1 &
+          launcher=$!
+          trap 'kill $launcher 2>/dev/null || true' EXIT
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:5179/health && break; sleep 1; done
+          cd console
+          npm test
+  graph:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install uv==0.13.12
+      - run: uv sync --locked --extra agent
+      - run: uv run --locked --extra agent python -m pytest tests/test_agent.py -q
+  local-speech:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install uv==0.13.12
+      - run: uv sync --locked
+      - run: uv sync --project speech --locked
+      - run: uv run --project speech --locked python speech/worker.py --check-model --device cpu --compute-type int8
+      - run: uv run --locked python -m pytest tests/integration/test_offline_asr.py -q
+        env:
+          VOXPILOT_REAL_ASR: "1"
+
+  postgres-regression:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: vp_test
+          POSTGRES_PASSWORD: disposable-ci-only
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U vp_test -d postgres"
+          --health-interval 5s --health-timeout 3s --health-retries 12
+    env:
+      VOXPILOT_PG_TEST_URL: postgresql+psycopg://vp_test:disposable-ci-only@127.0.0.1:5432/vp_legacy
+      VOXPILOT_PG_CALENDAR_TEST_URL: postgresql+psycopg://vp_test:disposable-ci-only@127.0.0.1:5432/vp_calendar
+      VOXPILOT_PG_DEPLOY_TEST_URL: postgresql+psycopg://vp_test:disposable-ci-only@127.0.0.1:5432/vp_deploy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install uv==0.13.12
+      - run: uv sync --locked --extra agent --extra deploy
+      - run: |
+          uv run --locked --extra deploy python -c 'import psycopg; c=psycopg.connect("postgresql://vp_test:disposable-ci-only@127.0.0.1:5432/postgres",autocommit=True); [c.execute("CREATE DATABASE "+db) for db in ("vp_legacy","vp_calendar","vp_deploy")]; c.close()'
+      - run: uv run --locked --extra agent --extra deploy python -m pytest tests/integration/test_postgres.py tests/integration/test_postgres_calendar.py tests/integration/test_postgres_deployment.py -q
+
+  container-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      VOXPILOT_PG_PASSWORD: disposable-ci-only
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose --env-file /dev/null -p voxpilot-check config --quiet
+      - run: docker compose --env-file /dev/null -p voxpilot-check build api console
+      - run: docker compose --env-file /dev/null -p voxpilot-check pull database
+      - run: sudo bash scripts/verify_container.sh
